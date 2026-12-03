@@ -44,12 +44,22 @@ entry to the session log, and update "Where we left off."
 
 ### Where we left off
 
-- **Next up: Day 1.** The roadmap was created on 2026-12-03 and nothing has been started in it yet.
+- **Next up: Day 2** (the repo, Gradle, and Git). Day 1 was finished on 2026-12-03.
+- On Day 2, teach the five-minute vim survival kit (`i` to type, `Esc` then `:wq` to save and quit, `:q!` to
+  abort), since `git commit` may open vim. The user asked about switching to Neovim; the advice was to stay on
+  IntelliJ for the Java phases and revisit around Phase 10, when `clangd` matters.
 
 ### Working agreement
 
 - The user is an experienced software architect who knows multiple programming languages (primarily Java), but
   is **new to low-level work, C, and compiler internals**. They want to understand everything before delegating.
+- **Starting from zero is deliberate, not a sign of inexperience.** The user is already very comfortable with
+  architecture, systems design, and building things at scale (they built a game engine with extensions and other
+  codebases around it). Don't over-explain high-level software concepts like modules, abstraction, APIs, or
+  testing in general. Spend the time on the low-level fundamentals instead.
+- **The user mostly worked through GUIs, not the terminal.** They've touched the `git` command, but mostly used
+  GitHub's website and the GitHub Desktop app. When teaching a terminal or Git command, it helps to connect it to
+  the GUI action they already know (for example, "this is the Commit button in GitHub Desktop").
 - **The user writes about 80% of the code.** Claude writes only one or two small supporting pieces per task (for
   example, an exception class the user's code throws), and explains them.
 - **Don't default to handing over pre-written tests to make pass.** Often ask the user to write the tests themselves.
@@ -60,6 +70,9 @@ entry to the session log, and update "Where we left off."
 - Commit only once the user understands what's in the commit. Follow `AGENTS.md` for commit style.
 - The user is still getting used to the terminal. Remind them they can run commands with `! <command>` in the
   Claude Code prompt.
+- **A `!` command can't carry a message.** Running `! <command>` sends only the command, so the user can't answer
+  a question in the same turn. When asking them to run something *and* answer a question, expect two turns, or put
+  the question after they've run it. Don't treat a bare command result as a skipped answer.
 
 ### Decisions made
 
@@ -87,6 +100,12 @@ entry to the session log, and update "Where we left off."
   empty C runtime skeleton). This removed the byte reader **and** the runtime object layout, allocator, mark-sweep
   GC, and their tests. The old commits are kept only in a **local** branch, `backup/before-restart` (never pushed).
   Don't copy code from it; the user is rewriting everything themselves. This roadmap was created.
+- **2026-12-03 (Day 1):** Finished Day 1. Covered the shell, the working directory, absolute vs. relative paths,
+  `pwd`, `ls` and `ls -F`, `cd`, `..`, `&&`, `cat`, `less` (search and `q`), `mkdir` (and `-p`), `Ctrl+C`, and Tab
+  completion. Also touched on execute permission and the shebang in `gradlew`, how error messages are laid out, and
+  `sudo`. The user moved through the compiler's package folders and back up nine levels with `..`. They enjoy the
+  terminal. The user switched to their own Linux terminal partway through, because Claude Code's `!` shell is a
+  separate shell with its own working directory.
 
 ### Things the user has already seen once (expect faster review, but don't skip)
 
@@ -104,6 +123,11 @@ entry to the session log, and update "Where we left off."
 - Read little-endian `00 01` as 1 instead of 256 (Day 8).
 - Wasn't sure why `u2()` shifts by 8 but `u4()` shifts by 16 (Day 11).
 - Read the 2-byte index in `07 00 0e` as a length. Only Utf8 has a length (Day 25).
+- When asked whether the path typed after `cd` was relative, answered about `pwd`'s output (which is always
+  absolute) instead. Corrected on Day 1 by separating the path typed from the path printed.
+- Expected `mkdir` on an existing folder to make it again. It refuses with "File exists"; `-p` allows it (Day 1).
+- Hit "No such file or directory" because a `!` command ran in Claude Code's shell, which was still in
+  `aluminum-compiler`, while their own terminal had moved. Each shell has its own working directory (Day 1).
 
 ### Handy facts
 
@@ -117,12 +141,12 @@ entry to the session log, and update "Where we left off."
 
 ## Phase 0: Getting comfortable with the tools
 
-- [ ] **Day 1: The terminal**
-  - [ ] Learn: what a shell is, the working directory, and paths (absolute vs. relative).
-  - [ ] Learn: `pwd`, `ls`, `cd`, `cat`, `less`, `mkdir`, and how to stop a command with `Ctrl+C`.
-  - [ ] Learn: running a command from Claude Code with `! <command>`.
-  - [ ] Do: move around the repo using only the terminal, and look inside `aluminum-compiler/` and `aluminum-runtime/`.
-  - [ ] Check: what's the difference between `cd aluminum-compiler` and `cd /aluminum-compiler`?
+- [x] **Day 1: The terminal**
+  - [x] Learn: what a shell is, the working directory, and paths (absolute vs. relative).
+  - [x] Learn: `pwd`, `ls`, `cd`, `cat`, `less`, `mkdir`, and how to stop a command with `Ctrl+C`.
+  - [x] Learn: running a command from Claude Code with `! <command>`.
+  - [x] Do: move around the repo using only the terminal, and look inside `aluminum-compiler/` and `aluminum-runtime/`.
+  - [x] Check: what's the difference between `cd aluminum-compiler` and `cd /aluminum-compiler`?
 
 - [ ] **Day 2: The repo, Gradle, and Git**
   - [ ] Read: `AGENTS.md` at the repo root, all of it.
