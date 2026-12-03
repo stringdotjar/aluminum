@@ -48,7 +48,7 @@ entry to the session log, and update "Where we left off."
 
 ### Working agreement
 
-- The user is an experienced software architect who knows Java, Kotlin, TypeScript, JavaScript, Python, and HTML, but
+- The user is an experienced software architect who knows multiple programming languages (primarily Java), but
   is **new to low-level work, C, and compiler internals**. They want to understand everything before delegating.
 - **The user writes about 80% of the code.** Claude writes only one or two small supporting pieces per task (for
   example, an exception class the user's code throws), and explains them.
