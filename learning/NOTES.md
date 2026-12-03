@@ -103,4 +103,4 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 - `playground/` is git-ignored through `.git/info/exclude` (local only). Regenerate the example with
   `javac --release 25 Hello.java` inside `playground/hello/`.
 - ImHex numbers constant pool entries from `[0]`, while the JVM numbers them from `#1`.
-- The user's personal TODO list for the compiler lives outside the repo. Its step 1 (runtime allocator and GC) was
+- The user's personal TODO list for the compiler lives outside the repo.
