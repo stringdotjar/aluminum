@@ -66,8 +66,7 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 - **2026-12-03:** The user felt overwhelmed and asked to restart from scratch at a slower pace, writing the code
   themselves. History on `master` was **rewritten** back to commit `e9f10c3` (build files, CI, the empty CLI, and an
   empty C runtime skeleton). This removed the byte reader **and** the runtime object layout, allocator, mark-sweep
-  GC, and their tests. The old commits are kept only in a **local** branch, `backup/before-restart` (never pushed).
-  Don't copy code from it; the user is rewriting everything themselves. This roadmap was created.
+  GC, and their tests.
 - **2026-12-03 (Day 1):** Finished Day 1. Covered the shell, the working directory, absolute vs. relative paths,
   `pwd`, `ls` and `ls -F`, `cd`, `..`, `&&`, `cat`, `less` (search and `q`), `mkdir` (and `-p`), `Ctrl+C`, and Tab
   completion. Also touched on execute permission and the shebang in `gradlew`, how error messages are laid out, and
