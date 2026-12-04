@@ -49,14 +49,21 @@ the session log, and known misunderstandings) live in [`NOTES.md`](NOTES.md), wh
   - [x] Do: move around the repo using only the terminal, and look inside `aluminum-compiler/` and `aluminum-runtime/`.
   - [x] Check: what's the difference between `cd aluminum-compiler` and `cd /aluminum-compiler`?
 
-- [ ] **Day 2: The repo, Gradle, and Git**
-  - [ ] Read: `AGENTS.md` at the repo root, all of it.
-  - [ ] Learn: the three modules (compiler, annotations, runtime) and what each one is for.
-  - [ ] Learn: `./gradlew build`, where the Java sources and tests live, and what `-Xlint:all -Werror` means.
-  - [ ] Learn: the Git workflow here: `git pull`, `git status`, `git add`, `git commit`, `git push`, and the commit
-    message style.
-  - [ ] Do: run `./gradlew build` yourself and find the test report it writes.
-  - [ ] Check: why does a single compiler warning fail this build?
+- [x] **Day 2: Git from the command line**
+  - [x] Learn: the three places a change lives: the working directory, the staging area, and the commit history, plus
+    the remote on GitHub. Each one maps to something in GitHub Desktop.
+  - [x] Learn: looking before acting with `git status`, `git diff`, `git diff --staged`, `git log --oneline`, and
+    `git show`.
+  - [x] Learn: the commit loop with `git add`, `git restore --staged`, and `git commit -m "..."`.
+  - [x] Learn: the vim survival kit, since a bare `git commit` opens an editor: `i` to type, `Esc` then `:wq` to save
+    and quit, and `Esc` then `:q!` to abort.
+  - [x] Learn: syncing with GitHub through `git pull` and `git push`, and what `origin` and `master` mean.
+  - [x] Do: in a throwaway repo outside Aluminum (for example `~/git-practice`, made with `git init`), make three
+    commits, unstage a file by mistake on purpose, and read the history back.
+  - [x] Do: tick this day in `ROADMAP.md`, then commit and push that change to Aluminum from the terminal, following
+    the commit style in `AGENTS.md`.
+  - [x] Check: what's the difference between `git diff` and `git diff --staged`?
+  - [x] Check: why does `AGENTS.md` say to `git pull` before changing any code?
 
 - [ ] **Day 3: `javac`, `javap`, and `jshell`**
   - [ ] Learn: `javac` turns `.java` into `.class`, and `javap` turns `.class` back into something readable.

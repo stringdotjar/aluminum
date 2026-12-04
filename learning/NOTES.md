@@ -13,10 +13,9 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 
 ## Where we left off
 
-- **Next up: Day 2** (the repo, Gradle, and Git). Day 1 was finished on 2026-12-03.
-- On Day 2, teach the five-minute vim survival kit (`i` to type, `Esc` then `:wq` to save and quit, `:q!` to
-  abort), since `git commit` may open vim. The user asked about switching to Neovim; the advice was to stay on
-  IntelliJ for the Java phases and revisit around Phase 10, when `clangd` matters.
+- **Next up: Day 3** (`javac`, `javap`, and `jshell`). Day 2 was finished on 2026-12-04.
+- The user asked about switching to Neovim; the advice was to stay on IntelliJ for the Java phases and revisit
+  around Phase 10, when `clangd` matters.
 
 ## Working agreement
 
@@ -75,6 +74,13 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
   `sudo`. The user moved through the compiler's package folders and back up nine levels with `..`. They enjoy the
   terminal. The user switched to their own Linux terminal partway through, because Claude Code's `!` shell is a
   separate shell with its own working directory.
+- **2026-12-04 (Day 2):** The user already knew the repo layout, Gradle, and the build rules, so Day 2 was rewritten
+  to cover only the Git CLI. In `~/git-practice` they made three commits and learned untracked vs. modified,
+  `git add`, `git restore --staged` (and that plain `git restore` discards work), `git diff` vs. `git diff --staged`,
+  `git show`, `git log --oneline`, and committing in the editor. Their Git editor is **nano**, not vim, so the vim
+  kit was only shown as a reference. Then covered `origin`, `origin/master` as a cached copy, and why a push is
+  rejected when GitHub has commits you don't. Ended by committing and pushing the Day 2 changes from the terminal.
+  GitHub Desktop analogies (checkboxes = staging) worked well.
 
 ## Things the user has already seen once (expect faster review, but don't skip)
 
@@ -97,6 +103,11 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 - Expected `mkdir` on an existing folder to make it again. It refuses with "File exists"; `-p` allows it (Day 1).
 - Hit "No such file or directory" because a `!` command ran in Claude Code's shell, which was still in
   `aluminum-compiler`, while their own terminal had moved. Each shell has its own working directory (Day 1).
+- Read "On branch master" plus "working tree clean" as "up to date with master." The branch line only names the
+  branch; the "up to date with 'origin/master'" line appears only when there's a remote (Day 2).
+- Called a staged change "already committed." Staged means the checkbox is ticked, not saved (Day 2).
+- Read a diff's unchanged context lines (leading space) as the diff printing the whole file. Only `+` and `-`
+  lines are changes (Day 2).
 
 ## Handy facts
 
@@ -104,3 +115,5 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
   `javac --release 25 Hello.java` inside `playground/hello/`.
 - ImHex numbers constant pool entries from `[0]`, while the JVM numbers them from `#1`.
 - The user's personal TODO list for the compiler lives outside the repo.
+- The user's Git editor is nano (`Ctrl+O` then `Enter` saves, `Ctrl+X` exits). `~/git-practice` is their throwaway
+  Git sandbox.
