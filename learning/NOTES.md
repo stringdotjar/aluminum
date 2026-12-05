@@ -13,7 +13,7 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 
 ## Where we left off
 
-- **Next up: Day 3** (`javac`, `javap`, and `jshell`). Day 2 was finished on 2026-12-04.
+- **Next up: Day 4** (bits and bytes, the start of Phase 1). Day 3 was finished on 2026-12-05.
 - The user asked about switching to Neovim; the advice was to stay on IntelliJ for the Java phases and revisit
   around Phase 10, when `clangd` matters.
 
@@ -80,6 +80,14 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
   kit was only shown as a reference. Then covered `origin`, `origin/master` as a cached copy, and why a push is
   rejected when GitHub has commits you don't. Ended by committing and pushing the Day 2 changes from the terminal.
   GitHub Desktop analogies (checkboxes = staging) worked well.
+- **2026-12-05 (Day 3):** Checked the JDK with `javac -version` and `which` (SDKMAN's `current` is 25; Claude's own
+  shell is on JDK 21, so the user runs Java tools in their own terminal). In `playground/day3` the user wrote `Empty`,
+  `OneField`, and `OneMethod`. Covered the default constructor (copies the class's access), `<init>` and `()V`, the
+  hidden `super()` call (`aload_0`, `invokespecial`), `this` as the hidden slot 0 in instance methods but not static
+  ones, `iload`/`iadd`/`ireturn`, and `dup`/`getfield`/`putfield` (the user experimented with a field and `count++`
+  on their own). With `javap -v -p` they read the version, followed the Methodref chain, and used `>` and `diff` to
+  see what one added method changes (new Utf8, renumbered entries, `()V` reused). Ended with a short `jshell` tour.
+  The user connected `this` to `self` in Python and Luau's `:` syntax, which landed well.
 
 ## Things the user has already seen once (expect faster review, but don't skip)
 
@@ -107,6 +115,13 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 - Called a staged change "already committed." Staged means the checkbox is ticked, not saved (Day 2).
 - Read a diff's unchanged context lines (leading space) as the diff printing the whole file. Only `+` and `-`
   lines are changes (Day 2).
+- Thought `iadd` adds everything on the stack. It pops exactly two values and pushes one (Day 16).
+- Thought a method gets no `this` because the class has no fields. It's `static` that removes `this` (Day 16).
+- Expected a non-static `add` to start with `aload_0`. `this` sits in slot 0 but is only loaded when the body uses
+  it; the body becomes `iload_1`, `iload_2` (Day 16). The user then verified this themselves.
+- Said a class file has "no minor version." It has one; it's just 0 (Day 23).
+- Guessed constant pool entries were renumbered because of the JVM's expected order. Entry numbers are positions and
+  aren't stored, so inserting one shifts the rest (Day 24).
 
 ## Handy facts
 

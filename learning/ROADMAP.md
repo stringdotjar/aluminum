@@ -65,13 +65,13 @@ the session log, and known misunderstandings) live in [`NOTES.md`](NOTES.md), wh
   - [x] Check: what's the difference between `git diff` and `git diff --staged`?
   - [x] Check: why does `AGENTS.md` say to `git pull` before changing any code?
 
-- [ ] **Day 3: `javac`, `javap`, and `jshell`**
-  - [ ] Learn: `javac` turns `.java` into `.class`, and `javap` turns `.class` back into something readable.
-  - [ ] Learn: `javap`, `javap -c`, and `javap -v -p`, and what each one adds.
-  - [ ] Learn: `jshell` as a scratchpad for trying Java one line at a time (you'll use it a lot in Phase 1).
-  - [ ] Do: in `playground/`, write three tiny classes (empty, one field, one method) and compare their `javap -v`
+- [x] **Day 3: `javac`, `javap`, and `jshell`**
+  - [x] Learn: `javac` turns `.java` into `.class`, and `javap` turns `.class` back into something readable.
+  - [x] Learn: `javap`, `javap -c`, and `javap -v -p`, and what each one adds.
+  - [x] Learn: `jshell` as a scratchpad for trying Java one line at a time (you'll use it a lot in Phase 1).
+  - [x] Do: in `playground/`, write three tiny classes (empty, one field, one method) and compare their `javap -v`
     output.
-  - [ ] Check: what changes in `javap -v` when you add one method?
+  - [x] Check: what changes in `javap -v` when you add one method?
 
 ## Phase 1: Numbers, bits, and bytes
 
