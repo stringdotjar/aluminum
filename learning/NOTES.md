@@ -13,7 +13,9 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 
 ## Where we left off
 
-- **Next up: Day 4** (bits and bytes, the start of Phase 1). Day 3 was finished on 2026-12-05.
+- **Next up: Day 5** (binary and decimal). Day 4 was finished on 2026-12-27. The user already previewed Day 5's
+  place values and read a full byte by themselves, so Day 5 can move faster: focus on decimal-to-binary (the
+  direction not yet seen) and the `jshell` checks.
 - The user asked about switching to Neovim; the advice was to stay on IntelliJ for the Java phases and revisit
   around Phase 10, when `clangd` matters.
 
@@ -88,6 +90,14 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
   on their own). With `javap -v -p` they read the version, followed the Methodref chain, and used `>` and `diff` to
   see what one added method changes (new Utf8, renumbered entries, `()V` reused). Ended with a short `jshell` tour.
   The user connected `this` to `self` in Python and Luau's `:` syntax, which landed well.
+- **2026-12-27 (Day 4):** Bits as Minecraft redstone levers (each lever doubles the patterns), bytes as the smallest
+  addressable piece, and files as rows of bytes whose meaning comes from the format. The user answered "4 levers =
+  16 patterns" correctly. Their first count to 16 went wrong at 4 (see misunderstandings); showing 4 to 8 with fixed
+  4-wheel columns and arrows under each wheel fixed it, along with the decimal 99 -> 100 analogy. Check answer: "it
+  exceeds the 256 patterns," refined to "0 to 255, so even 256 doesn't fit." They asked for a trick, got the
+  8-4-2-1 place values as a Day 5 preview, and then read `10011001` = 153 on their own. They also asked whether it
+  extends past 8 bits and worked out `00000100 10011001` = 1177 as one 16-bit number (a Day 7 preview,
+  `first * 256 + second`). Mentioned that 153 comes back as a negative `byte` on Day 9.
 
 ## Things the user has already seen once (expect faster review, but don't skip)
 
@@ -95,6 +105,8 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 - The constant pool as an "asset registry," with tags `01` Utf8, `07` Class, `0a` Methodref, and `0c` NameAndType.
 - ImHex: the Hex editor, Data Inspector, Pattern editor, and Pattern Data panels. The Java class pattern is installed
   at `/usr/share/imhex/patterns/java_class.hexpat`.
+- Binary place values (`128 64 32 16 8 4 2 1`) and reading a byte by adding them (Day 5 preview, on Day 4).
+- Combining two bytes into one 16-bit number as `first * 256 + second` (Day 7 preview, on Day 4).
 
 ## Misunderstandings seen so far (revisit these on the related days)
 
@@ -119,6 +131,11 @@ At the end of every session: tick finished items in `ROADMAP.md`, add a dated en
 - Thought a method gets no `this` because the class has no fields. It's `static` that removes `this` (Day 16).
 - Expected a non-static `add` to start with `aload_0`. `this` sits in slot 0 but is only loaded when the body uses
   it; the body becomes `iload_1`, `iload_2` (Day 16). The user then verified this themselves.
+- Counted binary by adding a new digit on the left and flipping it (`11, 110, 111, 1110, ...`) instead of resetting
+  every trailing `1` to `0` and carrying (Day 4). After the fix, skipped 11 (`1010` -> `1100`) by carrying when the
+  right wheel was `0`, and didn't know what follows `1111`. Both fixed the same day.
+- Called powers of two "squared powers" (Day 5).
+- Wrote a byte with 7 digits (`0000100`). A byte is always written with 8 (Day 5).
 - Said a class file has "no minor version." It has one; it's just 0 (Day 23).
 - Guessed constant pool entries were renumbered because of the JVM's expected order. Entry numbers are positions and
   aren't stored, so inserting one shifts the rest (Day 24).

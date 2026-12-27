@@ -75,11 +75,11 @@ the session log, and known misunderstandings) live in [`NOTES.md`](NOTES.md), wh
 
 ## Phase 1: Numbers, bits, and bytes
 
-- [ ] **Day 4: Bits and bytes**
-  - [ ] Learn: a bit is 0 or 1, a byte is 8 bits, so a byte has 256 possible patterns.
-  - [ ] Learn: why computers and files store everything as bytes.
-  - [ ] Do: on paper, count in binary from 0 to 16.
-  - [ ] Check: why can't one byte hold the number 300?
+- [x] **Day 4: Bits and bytes**
+  - [x] Learn: a bit is 0 or 1, a byte is 8 bits, so a byte has 256 possible patterns.
+  - [x] Learn: why computers and files store everything as bytes.
+  - [x] Do: on paper, count in binary from 0 to 16.
+  - [x] Check: why can't one byte hold the number 300?
 
 - [ ] **Day 5: Binary and decimal**
   - [ ] Learn: place values (ones, tens, hundreds in decimal; ones, twos, fours, eights in binary).
